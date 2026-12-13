@@ -24,9 +24,14 @@ import javax.script.ScriptEngineManager;
 import javax.script.ScriptException;
 
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.io.UncheckedIOException;
+import java.nio.charset.Charset;
+import java.nio.file.AccessDeniedException;
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 
 /**
  * Evaluates a script held in a file. Use the engine name to override the engine if the file name does not refer/decode
@@ -65,8 +70,14 @@ public class FileScriptEvaluator extends AbstractScriptEvaluator {
      */
     @Override
     protected Object eval(ScriptEngine engine, ScriptContext context) throws ScriptException {
-        try (FileReader reader = new FileReader(scriptFile)) {
+        try (Reader reader =
+                new InputStreamReader(Files.newInputStream(scriptFile.toPath()), Charset.defaultCharset())) {
             return engine.eval(reader, context);
+        } catch (NoSuchFileException ex) {
+            throw new UncheckedIOException(scriptFile + " caused:", new IOException("No such file: " + scriptFile, ex));
+        } catch (AccessDeniedException ex) {
+            throw new UncheckedIOException(
+                    scriptFile + " caused:", new IOException("Access denied: " + scriptFile, ex));
         } catch (IOException ex) {
             throw new UncheckedIOException(scriptFile + " caused:", ex);
         }
