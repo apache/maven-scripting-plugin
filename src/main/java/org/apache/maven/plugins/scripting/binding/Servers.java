@@ -28,7 +28,9 @@ import org.apache.maven.settings.crypto.SettingsDecryptionResult;
 import static java.util.stream.Collectors.joining;
 
 /**
- * Binding which enables to work with servers (from settings.xml) and in particular decipher them transparently.
+ * Binding exposed to JSR-223 scripting engines (javax.script) through the mojo bindings,
+ * giving scripts access to the servers defined in the Maven settings (settings.xml),
+ * with passwords deciphered transparently.
  */
 public class Servers {
     private final Settings settings;
