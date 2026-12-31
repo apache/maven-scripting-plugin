@@ -18,7 +18,10 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-The following variables are available in the script context
+The following variables are bound to the script context of the configured JSR-223
+scripting engine (`javax.script`):
 
  * `org.apache.maven.project.MavenProject project`
  * `org.apache.maven.plugin.logging.Log log`
+ * `org.apache.maven.execution.MavenSession session`
+ * `org.apache.maven.plugins.scripting.binding.Servers servers`: gives access to the servers defined in `settings.xml`, deciphered transparently, via `servers.find(<id>)`
